@@ -20,5 +20,19 @@ def listar_vendas_periodo(data_inicial, data_final):
         'valor': valor registrado na venda (Decimal).
     A ordem da lista não faz parte do contrato.
     """
+    sql = '''
+        SELECT
+            v.numero_venda,
+            v.data_venda,
+            c.nome,
+            ve.nome,
+            v.valor
+        From vendas as v inner join clientes as c
+        on v.cod_cliente = c.cod_cliente
+        LEFT JOIN vendedor as ve
+        on ve.cod_vendedor = v.cod_vendedor
+        WHERE v.data_venda BETWEEN %(data_inicial)s AND %(data_final)s
+        '''
+    return db.consultar(sql, {'data_inicial':data_inicial,'data_final':data_final})
     # TODO: escrever o comando SQL e executá-lo com a função adequada de db.py.
     raise NotImplementedError('listar_vendas_periodo ainda não foi implementada.')
